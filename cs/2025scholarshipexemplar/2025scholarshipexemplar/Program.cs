@@ -161,5 +161,30 @@ bool ValidPosition(Coordinate coordinate, char[,] positions, int size) {
 
 //record GridValue(int Count, int Value);
 
-record Coordinate(int X, int Y);
+Console.WriteLine(PackFixed(11, [3, 5, 7]));
 
+int PackFixed(int pastriesCount, int[] boxes) {
+    int[] pathCounts = new int[pastriesCount + 1];
+
+    for (int i = 0; i <= pastriesCount; i++) {
+        pathCounts[i] = int.MaxValue;
+    }
+
+    pathCounts[0] = 0;
+
+    foreach (int box in boxes) {
+        for (int i = box; i <= pastriesCount; i++) {
+            if (pathCounts[i - box] != int.MaxValue) {
+                pathCounts[i] = Math.Min(pathCounts[i], pathCounts[i - box] + 1);
+            }
+        }
+    }
+
+    if (pathCounts[pastriesCount] == int.MaxValue) {
+        throw new Exception("Error! An arrangement couldn't be found!");
+    }
+
+    return pathCounts[pastriesCount];
+}
+
+record Coordinate(int X, int Y);
