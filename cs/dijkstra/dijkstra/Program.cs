@@ -7,8 +7,10 @@ Console.WriteLine(FindCheapestPath(grid, new Coordinate(0, height - 1), new Coor
 
 // returns the price
 int FindCheapestPath(int[,] grid, Coordinate startPosition, Coordinate endPosition) {
-    Coordinate[] offsets = [new(-1, 0), new(1, 0) ,new(0, -1), new(0, 1)];
+    Coordinate[] offsets = [new(-1, 0), new(1, 0) , new(0, -1), new(0, 1)];
+    // shortest distance from start position
     Dictionary<Coordinate, int> distances = [];
+    // priority decided by lowest price
     PriorityQueue<(Coordinate position, int price), int> queue = new();
     
     int startPrice = grid[startPosition.Y, startPosition.X];
@@ -19,7 +21,6 @@ int FindCheapestPath(int[,] grid, Coordinate startPosition, Coordinate endPositi
     while (queue.Count > 0) {
         (Coordinate current, int currentPrice) = queue.Dequeue();
 
-        // in case its been updated since it was queued up (so the path length will be shorter)
         if (currentPrice != distances[current]) {
             continue;
         }
@@ -29,7 +30,7 @@ int FindCheapestPath(int[,] grid, Coordinate startPosition, Coordinate endPositi
         }
 
         foreach (Coordinate offset in offsets) {
-            Coordinate next = new(current.X + offset.X, current.Y + offset.Y);
+            Coordinate next = new (current.X + offset.X, current.Y + offset.Y);
 
             if (!next.IsValidPosition(width, height)) {
                 continue;
